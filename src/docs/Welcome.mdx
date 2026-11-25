@@ -1,0 +1,20 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction/Welcome" />
+
+# Vitraga UI
+
+A minimal, light-theme component library and design system for **Vitraga**.
+
+## Stack
+- **React + TypeScript** (strict mode)
+- **Vite + Storybook 10** (`@storybook/react-vite`)
+- **Tailwind CSS v4** + CSS custom properties
+- **CVA** (`class-variance-authority`) for typed component variants
+- **Vitest + Playwright + A11y** for automated story & accessibility testing
+
+## Folder Structure
+Each component is co-located inside `src/components/<category>/<ComponentName>/` with:
+- `<ComponentName>.tsx` — Implementation & typed props
+- `<ComponentName>.stories.tsx` — CSF 3 stories & interaction tests
+- `index.ts` — Clean component barrel export

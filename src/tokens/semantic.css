@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: var(--vitraga-white);
+  --bg-surface: var(--vitraga-zinc-50);
+  --bg-subtle: var(--vitraga-zinc-100);
+
+  /* Text */
+  --text-primary: var(--vitraga-zinc-900);
+  --text-secondary: var(--vitraga-zinc-600);
+  --text-muted: var(--vitraga-zinc-500);
+  --text-on-primary: var(--vitraga-white);
+
+  /* Borders */
+  --border-default: var(--vitraga-zinc-200);
+  --border-strong: var(--vitraga-zinc-300);
+
+  /* Interactive */
+  --action-primary: var(--vitraga-zinc-900);
+  --action-primary-hover: var(--vitraga-zinc-800);
+  --action-secondary: var(--vitraga-zinc-100);
+  --action-secondary-hover: var(--vitraga-zinc-200);
+  --action-danger: var(--vitraga-red-600);
+  --action-danger-hover: var(--vitraga-red-700);
+  --focus-ring: var(--vitraga-zinc-900);
+}

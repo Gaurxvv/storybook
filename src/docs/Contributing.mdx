@@ -1,0 +1,19 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction/Contributing" />
+
+# Adding a New Component
+
+Use the built-in generator to scaffold a new component in seconds:
+
+```bash
+npm run new:component Card layout
+```
+
+Supported categories: `primitives`, `forms`, `feedback`, `layout`, `patterns`.
+
+The script automatically:
+1. Creates `src/components/<category>/<Name>/<Name>.tsx`
+2. Creates `<Name>.stories.tsx` with `autodocs` enabled
+3. Creates `index.ts`
+4. Appends the public export to `src/index.ts`

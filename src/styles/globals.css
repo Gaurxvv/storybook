@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "../tokens/primitives.css";
+@import "../tokens/semantic.css";
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--vitraga-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
