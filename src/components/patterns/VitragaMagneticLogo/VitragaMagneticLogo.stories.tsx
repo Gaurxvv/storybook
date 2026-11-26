@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { VitragaMagneticLogo } from './VitragaMagneticLogo';
+import logoCanvasSource from './VitragaMagneticLogo.tsx?raw';
+import brandLogoSource from '@/components/brand/Logo.tsx?raw';
 
 const meta = {
   title: 'Components/Patterns/VitragaMagneticLogo',
@@ -8,6 +10,20 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
+    sourceCode: {
+      files: [
+        {
+          name: 'VitragaMagneticLogo.tsx',
+          path: 'src/components/patterns/VitragaMagneticLogo/VitragaMagneticLogo.tsx',
+          code: logoCanvasSource,
+        },
+        {
+          name: 'Logo.tsx',
+          path: 'src/components/brand/Logo.tsx',
+          code: brandLogoSource,
+        },
+      ],
+    },
     docs: {
       description: {
         component:
@@ -15,9 +31,12 @@ const meta = {
       },
     },
   },
+  args: {
+    scrollVanish: false,
+  },
   decorators: [
     (Story) => (
-      <div className="w-[min(90vw,640px)] flex items-center justify-center">
+      <div className="w-full max-w-[600px] mx-auto flex items-center justify-center">
         <Story />
       </div>
     ),

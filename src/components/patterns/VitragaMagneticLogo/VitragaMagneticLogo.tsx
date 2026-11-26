@@ -181,6 +181,8 @@ function sampleLogoParticles(
 export interface VitragaMagneticLogoProps {
   /** Additional CSS classes applied to the outer container. */
   className?: string;
+  /** Whether scrolling the page demagnetizes and fades out the logo limbs. */
+  scrollVanish?: boolean;
 }
 
 /**
@@ -189,6 +191,7 @@ export interface VitragaMagneticLogoProps {
  */
 export function VitragaMagneticLogo({
   className = '',
+  scrollVanish = true,
 }: VitragaMagneticLogoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -260,6 +263,10 @@ export function VitragaMagneticLogo({
     let currentScrollProgress = 0;
 
     const handleScroll = () => {
+      if (!scrollVanish) {
+        targetScrollProgress = 0;
+        return;
+      }
       const scrollY = window.scrollY;
       const heroHeight = container.clientHeight || 600;
       targetScrollProgress = Math.min(
@@ -501,7 +508,7 @@ export function VitragaMagneticLogo({
       container.removeEventListener('mouseleave', handleMouseLeave);
       container.removeEventListener('click', handleClick);
     };
-  }, [isClient]);
+  }, [isClient, scrollVanish]);
 
   return (
     <div

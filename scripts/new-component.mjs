@@ -57,11 +57,23 @@ export function ${rawName}({ className, children, ref, ...props }: ${rawName}Pro
 
 const storiesTsx = `import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ${rawName} } from './${rawName}';
+import componentSource from './${rawName}.tsx?raw';
 
 const meta = {
   title: 'Components/${categoryTitle}/${rawName}',
   component: ${rawName},
   tags: ['autodocs'],
+  parameters: {
+    sourceCode: {
+      files: [
+        {
+          name: '${rawName}.tsx',
+          path: 'src/components/${category}/${rawName}/${rawName}.tsx',
+          code: componentSource,
+        },
+      ],
+    },
+  },
   args: {
     children: '${rawName} content',
   },

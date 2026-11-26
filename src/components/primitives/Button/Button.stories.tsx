@@ -1,11 +1,30 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { Button } from './Button';
+import buttonSource from './Button.tsx?raw';
+import cnSource from '@/utils/cn.ts?raw';
 
 const meta = {
   title: 'Components/Primitives/Button',
   component: Button,
   tags: ['autodocs'],
+  parameters: {
+    sourceCode: {
+      dependencies: ['class-variance-authority', 'clsx', 'tailwind-merge'],
+      files: [
+        {
+          name: 'Button.tsx',
+          path: 'src/components/primitives/Button/Button.tsx',
+          code: buttonSource,
+        },
+        {
+          name: 'cn.ts',
+          path: 'src/utils/cn.ts',
+          code: cnSource,
+        },
+      ],
+    },
+  },
   args: {
     children: 'Button',
     onClick: fn(),
