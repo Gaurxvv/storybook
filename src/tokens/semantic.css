@@ -25,3 +25,31 @@
   --action-danger-hover: var(--vitraga-red-700);
   --focus-ring: var(--vitraga-zinc-900);
 }
+
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: var(--vitraga-zinc-950);
+  --bg-surface: var(--vitraga-zinc-900);
+  --bg-subtle: var(--vitraga-zinc-800);
+
+  /* Text */
+  --text-primary: var(--vitraga-zinc-50);
+  --text-secondary: var(--vitraga-zinc-400);
+  --text-muted: var(--vitraga-zinc-500);
+  --text-on-primary: var(--vitraga-zinc-950);
+
+  /* Borders */
+  --border-default: var(--vitraga-zinc-800);
+  --border-strong: var(--vitraga-zinc-700);
+
+  /* Interactive */
+  --action-primary: var(--vitraga-zinc-50);
+  --action-primary-hover: var(--vitraga-zinc-200);
+  --action-secondary: var(--vitraga-zinc-800);
+  --action-secondary-hover: var(--vitraga-zinc-700);
+  --action-danger: var(--vitraga-red-600);
+  --action-danger-hover: var(--vitraga-red-700);
+  --focus-ring: var(--vitraga-zinc-200);
+}

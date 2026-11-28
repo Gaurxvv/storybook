@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { VITRAGA_PARTS, VITRAGA_SVG_PATH } from '@/components/brand/Logo';
 
 /**
@@ -195,16 +195,11 @@ export function VitragaMagneticLogo({
 }: VitragaMagneticLogoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!container || !canvas || !isClient) return;
+    if (!container || !canvas) return;
 
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
@@ -508,7 +503,7 @@ export function VitragaMagneticLogo({
       container.removeEventListener('mouseleave', handleMouseLeave);
       container.removeEventListener('click', handleClick);
     };
-  }, [isClient, scrollVanish]);
+  }, [scrollVanish]);
 
   return (
     <div

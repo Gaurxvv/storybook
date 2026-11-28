@@ -56,7 +56,7 @@ export const VITRAGA_SVG_PATH =
 
 type IconProps = SVGProps<SVGSVGElement> & { color?: string };
 
-export function VitragaIcon({ color = 'currentColor', ...props }: IconProps) {
+export function VitragaIcon({ color = '#0265FF', ...props }: IconProps) {
   return (
     <svg viewBox="0 0 226 226" fill="none" aria-hidden="true" {...props}>
       <path

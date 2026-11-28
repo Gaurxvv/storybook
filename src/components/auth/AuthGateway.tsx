@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { VitragaLogo } from '@/components/brand/Logo';
 import { Button } from '@/components/primitives/Button';
@@ -6,9 +6,29 @@ import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 
 type AuthMode = 'signin' | 'signup' | 'forgot' | 'update_password';
 
+function readStorybookDarkMode(): boolean {
+  try {
+    const raw = localStorage.getItem('sb-addon-themes-3');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed?.userHasExplicitlySetTheTheme && parsed?.current) {
+        return parsed.current === 'dark';
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+  );
+}
+
 export function AuthGateway() {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [isDark, setIsDark] = useState<boolean>(readStorybookDarkMode);
   const [session, setSession] = useState<Session | null>(null);
-  const [initializing, setInitializing] = useState(true);
+  const [initializing, setInitializing] = useState(() => Boolean(supabase));
   const [mode, setMode] = useState<AuthMode>('signin');
 
   const [email, setEmail] = useState('');
@@ -19,10 +39,7 @@ export function AuthGateway() {
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!supabase) {
-      setInitializing(false);
-      return;
-    }
+    if (!supabase) return;
 
     let mounted = true;
 
@@ -133,6 +150,25 @@ export function AuthGateway() {
     await supabase.auth.signOut();
   };
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+  }, [isDark]);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const syncTheme = () => {
+      setIsDark(readStorybookDarkMode());
+    };
+    window.addEventListener('storage', syncTheme);
+    media.addEventListener('change', syncTheme);
+    const id = window.setInterval(syncTheme, 250);
+    return () => {
+      window.removeEventListener('storage', syncTheme);
+      media.removeEventListener('change', syncTheme);
+      window.clearInterval(id);
+    };
+  }, []);
+
   if (!isSupabaseConfigured) {
     return (
       <main className="min-h-screen bg-[var(--bg-surface)] flex items-center justify-center p-6">
@@ -166,13 +202,17 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
   }
 
   if (session && mode !== 'update_password') {
+    if (window.self !== window.top) {
+      window.location.replace('/storybook/index.html');
+      return null;
+    }
     return (
-      <div className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--bg-canvas)]">
-        <header className="flex h-11 shrink-0 items-center justify-between border-b border-[var(--border-default)] bg-[var(--bg-canvas)] px-4">
+      <div className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--bg-canvas)] transition-colors duration-300">
+        <header className="flex h-11 shrink-0 items-center justify-between border-b border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 transition-colors duration-300">
           <div className="flex items-center gap-2.5">
             <VitragaLogo
               markClassName="size-5"
-              textClassName="font-semibold text-sm tracking-tight"
+              textClassName="font-semibold text-sm tracking-tight text-[var(--text-primary)]"
             />
             <span className="text-xs text-[var(--text-muted)]">Storybook</span>
           </div>
@@ -186,6 +226,7 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
           </div>
         </header>
         <iframe
+          ref={iframeRef}
           src="/storybook/index.html"
           title="Vitraga Storybook"
           className="h-full w-full flex-1 border-0"

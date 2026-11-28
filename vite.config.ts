@@ -40,6 +40,9 @@ export default defineConfig({
     port: 6006,
     strictPort: true,
     proxy: {},
+    headers: {
+      'Cache-Control': 'no-store',
+    },
   },
   test: {
     projects: [{

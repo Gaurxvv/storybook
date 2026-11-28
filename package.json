@@ -44,6 +44,7 @@
     "oxlint": "^1.90.0",
     "playwright": "latest",
     "storybook": "^10.6.8",
+    "storybook-dark-mode": "^5.0.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
     "vitest": "latest"

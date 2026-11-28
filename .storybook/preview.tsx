@@ -2,23 +2,37 @@ import type { Preview } from '@storybook/react-vite';
 import {
   Controls,
   Description,
+  DocsContainer,
+  type DocsContainerProps,
   Primary,
   Stories,
   Subtitle,
   Title,
 } from '@storybook/addon-docs/blocks';
+import { useDarkMode } from 'storybook-dark-mode';
+import { vitragaDarkTheme, vitragaLightTheme } from './theme';
 import { ComponentSource } from './ComponentSource';
 import '../src/styles/globals.css';
+
+function ThemedDocsContainer(props: DocsContainerProps) {
+  const isDark = useDarkMode();
+  return (
+    <DocsContainer
+      {...props}
+      theme={isDark ? vitragaDarkTheme : vitragaLightTheme}
+    />
+  );
+}
 
 const preview: Preview = {
   parameters: {
     layout: 'centered',
-    backgrounds: {
-      default: 'light',
-      values: [
-        { name: 'light', value: '#ffffff' },
-        { name: 'surface', value: '#fafafa' },
-      ],
+    darkMode: {
+      stylePreview: true,
+      darkClass: 'dark',
+      lightClass: 'light',
+      dark: vitragaDarkTheme,
+      light: vitragaLightTheme,
     },
     controls: {
       matchers: {
@@ -27,6 +41,7 @@ const preview: Preview = {
       },
     },
     docs: {
+      container: ThemedDocsContainer,
       canvas: {
         sourceState: 'none',
       },

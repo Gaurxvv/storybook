@@ -47,19 +47,21 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+function AutoCycleScaleUp() {
+  const [stage, setStage] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setStage((prev) => (prev + 1) % 4);
+    }, 1500);
+    return () => clearInterval(id);
+  }, []);
+
+  return <ScaleUpCity stage={stage} />;
+}
+
 export const Default: Story = {
-  render: () => {
-    const [stage, setStage] = useState(0);
-
-    useEffect(() => {
-      const id = setInterval(() => {
-        setStage((prev) => (prev + 1) % 4);
-      }, 1500);
-      return () => clearInterval(id);
-    }, []);
-
-    return <ScaleUpCity stage={stage} />;
-  },
+  render: () => <AutoCycleScaleUp />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const svg = canvas.getByRole('img', {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
-import { IsoStack } from './IsoStack';
+import { IsoStack, type IsoStackProps } from './IsoStack';
 import isoStackSource from './IsoStack.tsx?raw';
 
 const meta = {
@@ -51,20 +51,22 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+function AutoCycleIsoStack(args: IsoStackProps) {
+  const [active, setActive] = useState(0);
+  const total = args.count ?? 4;
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setActive((prev) => (prev + 1) % total);
+    }, 1800);
+    return () => clearInterval(id);
+  }, [total]);
+
+  return <IsoStack {...args} active={active} />;
+}
+
 export const Default: Story = {
-  render: (args) => {
-    const [active, setActive] = useState(0);
-    const total = args.count ?? 4;
-
-    useEffect(() => {
-      const id = setInterval(() => {
-        setActive((prev) => (prev + 1) % total);
-      }, 1800);
-      return () => clearInterval(id);
-    }, [total]);
-
-    return <IsoStack {...args} active={active} />;
-  },
+  render: (args) => <AutoCycleIsoStack {...args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const svg = canvas.getByRole('img', { name: /isometric stack of layers/i });

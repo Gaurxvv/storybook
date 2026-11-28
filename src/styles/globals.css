@@ -2,12 +2,15 @@
 @import "../tokens/primitives.css";
 @import "../tokens/semantic.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   html,
   body {
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--vitraga-font-sans);
+    transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
