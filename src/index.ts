@@ -1,4 +1,12 @@
 export { Button, buttonVariants, type ButtonProps } from './components/primitives/Button';
 export { VitragaIcon, VitragaLogo, VITRAGA_PARTS, VITRAGA_SVG_PATH } from './components/brand/Logo';
 export { VitragaMagneticLogo, type VitragaMagneticLogoProps } from './components/patterns/VitragaMagneticLogo';
+export { IsoStack, type IsoStackProps } from './components/patterns/IsoStack';
+export { Process, type ProcessProps, type ProcessPillar } from './components/patterns/Process';
+export { ScaleUp, ScaleUpCity, type ScaleUpProps, type ScaleUpCityProps, type ScaleStage } from './components/patterns/ScaleUp';
+export { PinwheelField, type PinwheelFieldProps } from './components/patterns/PinwheelField';
+export { MarkStack, type MarkStackProps, type MarkStackTone } from './components/patterns/MarkStack';
+export { Proof, ReviewDeck, type ProofProps, type ReviewDeckProps, type ProofReview, type ProofStat } from './components/patterns/Proof';
+export { CaseStudyTabs, Work, type CaseStudyProject, type CaseStudyTabsProps, type WorkProps } from './components/patterns/Work';
+export { Footer, type FooterProps, type FooterLink } from './components/patterns/Footer';
 export { cn } from './utils/cn';

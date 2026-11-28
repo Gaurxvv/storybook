@@ -12,11 +12,34 @@ const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(file
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
       '@': path.resolve(dirname, 'src'),
     },
+  },
+  server: {
+    port: 6006,
+    strictPort: true,
+    proxy: {
+      '/storybook-server-channel': {
+        target: 'http://127.0.0.1:6007',
+        changeOrigin: true,
+        ws: true,
+      },
+      '/storybook': {
+        target: 'http://127.0.0.1:6007',
+        changeOrigin: true,
+        ws: true,
+        rewrite: (p) => p.replace(/^\/storybook/, ''),
+      },
+    },
+  },
+  preview: {
+    port: 6006,
+    strictPort: true,
+    proxy: {},
   },
   test: {
     projects: [{
